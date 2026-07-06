@@ -1,0 +1,8 @@
+# real save files contain player identity (EOS ids, IPs) - never commit
+*.arkprofile
+*.arkprofile.json
+*.bak
+
+# build artifacts
+*.vsix
+node_modules/

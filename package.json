@@ -1,0 +1,83 @@
+{
+  "name": "arkprofile-editor",
+  "displayName": "ARK Profile Editor",
+  "description": "Character & profile save editor for ARK: Survival Ascended (ASA). Decode .arkprofile save files to editable JSON and back, byte-accurate.",
+  "keywords": [
+    "ark",
+    "ark-survival-ascended",
+    "asa",
+    "arkprofile",
+    "save-editor",
+    "character-editor",
+    "save-game"
+  ],
+  "version": "1.1.0",
+  "publisher": "silencx",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "arkprofile.decode",
+        "title": "ARK Profile: Decode to JSON"
+      },
+      {
+        "command": "arkprofile.encode",
+        "title": "ARK Profile: Encode JSON back to .arkprofile"
+      },
+      {
+        "command": "arkprofile.verify",
+        "title": "ARK Profile: Verify round-trip"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "arkprofile.decode",
+          "when": "resourceExtname == .arkprofile",
+          "group": "arkprofile"
+        },
+        {
+          "command": "arkprofile.verify",
+          "when": "resourceExtname == .arkprofile",
+          "group": "arkprofile"
+        },
+        {
+          "command": "arkprofile.encode",
+          "when": "resourceFilename =~ /\\.arkprofile\\.json$/",
+          "group": "arkprofile"
+        }
+      ],
+      "editor/title/context": [
+        {
+          "command": "arkprofile.encode",
+          "when": "resourceFilename =~ /\\.arkprofile\\.json$/",
+          "group": "arkprofile"
+        }
+      ]
+    },
+    "languages": [
+      {
+        "id": "json",
+        "extensions": [
+          ".arkprofile.json"
+        ]
+      }
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Silencx/arkprofile-editor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Silencx/arkprofile-editor/issues"
+  },
+  "homepage": "https://github.com/Silencx/arkprofile-editor#readme"
+}
